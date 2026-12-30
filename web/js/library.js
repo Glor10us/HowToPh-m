@@ -93,7 +93,7 @@ export async function syncGames() {
 }
 
 async function upload({ id, record, players, figures }, seat, createdAt) {
-  const bots = players.filter((_, index) => index !== seat).map(({ name, level }) => ({ name, level }));
+  const bots = players.filter((_, place) => place !== seat).map(({ name, level }) => ({ name, level }));
   try {
     await post('/games', { id, record, seat, bots, createdAt });
     if (figures) await post(`/games/${id}/analysis`, { figures });

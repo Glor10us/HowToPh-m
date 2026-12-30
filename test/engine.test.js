@@ -4,7 +4,7 @@ import { createGame, legalActions, actionKey, play, viewFor } from '../src/game/
 import { cardName, parseCards, shuffledDeck } from '../src/shared/cards.js';
 import { isLinked, maxCovered } from '../src/shared/melds.js';
 import { createRandom, intFrom } from '../src/shared/random.js';
-import { chooseAction, evaluateActions, evaluateInParallel, runTrials } from '../src/engine/a05.js';
+import { chooseAction, evaluateActions, runTrials } from '../src/engine/a05.js';
 import { advise } from '../src/engine/advice.js';
 import { createWorldSampler } from '../src/engine/belief.js';
 import { accuracyOf, judgeMove } from '../src/engine/judge.js';
