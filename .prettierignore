@@ -1,0 +1,5 @@
+data
+dist
+docs
+package-lock.json
+*.svg

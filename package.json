@@ -1,0 +1,35 @@
+{
+  "name": "phom-a05",
+  "version": "1.0.0",
+  "description": "Đánh phỏm (tá lả) online với engine A05: chơi, giả lập, phân tích ván, chấm nước đi và tính Elo",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": "^22.13.0 || ^24.0.0"
+  },
+  "scripts": {
+    "build": "node tools/build.js",
+    "prestart": "npm run build",
+    "start": "node --disable-warning=ExperimentalWarning src/server/index.js",
+    "dev": "node --disable-warning=ExperimentalWarning --watch-path=src --watch-path=web tools/dev.js",
+    "test": "node --disable-warning=ExperimentalWarning --test \"test/*.test.js\"",
+    "arena": "node tools/arena.js",
+    "format": "prettier --write ."
+  },
+  "dependencies": {
+    "@vercel/functions": "^4.0.9",
+    "pg": "^8.23.1",
+    "ws": "^8.23.4"
+  },
+  "devDependencies": {
+    "@fontsource-variable/bricolage-grotesque": "^6.0.2",
+    "@fontsource/be-vietnam-pro": "^6.0.1",
+    "esbuild": "^0.28.2",
+    "prettier": "^3.10.3"
+  },
+  "imports": {
+    "#shared/*": "./src/shared/*",
+    "#game/*": "./src/game/*",
+    "#engine/*": "./src/engine/*"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "name": "Phỏm A05",
+  "short_name": "Phỏm A05",
+  "description": "Đánh phỏm online với bạn bè và engine A05, luyện tập được cả khi không có mạng.",
+  "lang": "vi",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#e2ebe2",
+  "theme_color": "#e2ebe2",
+  "categories": ["games", "entertainment"],
+  "icons": [
+    { "src": "/icon.svg", "type": "image/svg+xml", "sizes": "any" },
+    { "src": "/icons/icon-192.png", "type": "image/png", "sizes": "192x192" },
+    { "src": "/icons/icon-512.png", "type": "image/png", "sizes": "512x512" },
+    { "src": "/icons/maskable-512.png", "type": "image/png", "sizes": "512x512", "purpose": "maskable" }
+  ]
+}
