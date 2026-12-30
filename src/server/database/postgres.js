@@ -11,6 +11,9 @@ const SCHEMA_LOCK = 20_05;
 // Mọi số nguyên ở đây đều nhỏ hơn 2^53 nên đọc thẳng thành Number.
 pg.types.setTypeParser(INT8, Number);
 
+/** `require` ở pg hiện tại vẫn kiểm tra chứng chỉ, nhưng bản sau sẽ thôi; ghi rõ để luôn được kiểm tra. */
+const withVerifiedTls = (url) => url.replace(/([?&]sslmode=)(prefer|require|verify-ca)\b/, '$1verify-full');
+
 const interfaceOf = (client) => ({
   query: async (text, params) => (await client.query(text, params)).rows,
   execute: async (text, params) => (await client.query(text, params)).rowCount,
@@ -19,7 +22,7 @@ const interfaceOf = (client) => ({
 /** `onPool(pool)` để nền tảng serverless tự đóng kết nối trước khi cho máy ngủ. */
 export function openPostgres(url, { onPool } = {}) {
   const pool = new pg.Pool({
-    connectionString: url,
+    connectionString: withVerifiedTls(url),
     max: MAX_CONNECTIONS,
     idleTimeoutMillis: IDLE_MS,
     connectionTimeoutMillis: CONNECT_MS,
